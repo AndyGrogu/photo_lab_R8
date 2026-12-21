@@ -1,0 +1,10 @@
+node_modules
+dist
+release
+public
+test-results
+scripts/cast/data
+docs/history
+tmp
+.cache
+package-lock.json

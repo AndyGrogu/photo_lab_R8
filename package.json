@@ -1,0 +1,111 @@
+{
+  "name": "r8-photo-lab",
+  "productName": "R8 Photo Lab",
+  "version": "0.1.0",
+  "description": "EOS R8 虚拟摄影训练系统 · Virtual Photography Simulator",
+  "license": "MIT",
+  "author": "R8 Photo Lab",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "desktop": "npm run build && electron .",
+    "verify": "npm test && npm run build",
+    "package": "npm run verify && install-electron && electron-builder --win --x64 --publish never",
+    "portraits": "node scripts/portraits/shots.mjs --write && node scripts/portraits/pairs.mjs --write",
+    "test:orbit": "node scripts/portraits/orbit.mjs",
+    "test:portraits": "node scripts/portraits/shots.mjs && node scripts/portraits/pairs.mjs",
+    "portrait:cards": "node scripts/portrait-cards/build.mjs",
+    "test:portrait-cards": "node scripts/portrait-cards/check.mjs",
+    "smoke:portraits": "node scripts/desktop/portrait-ui.mjs --all",
+    "test:lessons": "node scripts/courses/verify-lessons.mjs --render",
+    "poses": "node scripts/portraits/previews.mjs",
+    "gallery": "node scripts/render/field-gallery.mjs",
+    "test:shutter": "node scripts/desktop/check-shutter.mjs",
+    "test:landscapes": "node scripts/tour/surroundings.mjs && node scripts/tour/vistas.mjs && node scripts/tour/conditions.mjs",
+    "tour": "node scripts/tour/render.mjs && node scripts/tour/vistas.mjs --stills && node scripts/tour/conditions.mjs --stills && node scripts/tour/build.mjs && node scripts/tour/check.mjs",
+    "test:camera": "node scripts/render/check-camera.mjs",
+    "test:performance": "node scripts/desktop/performance.mjs",
+    "test:formats": "node scripts/render/previews.mjs --formats",
+    "previews": "node scripts/render/previews.mjs --write",
+    "smoke": "node scripts/desktop/smoke.mjs",
+    "smoke:focus": "node scripts/desktop/smoke.mjs --focus",
+    "smoke:colour": "node scripts/desktop/smoke.mjs --colour",
+    "smoke:screens": "node scripts/desktop/smoke.mjs --screens",
+    "smoke:register": "node scripts/desktop/smoke.mjs --register",
+    "smoke:guidance": "node scripts/desktop/smoke.mjs --guidance",
+    "previews:modes": "node scripts/render/mode-examples.mjs",
+    "smoke:body": "node scripts/desktop/smoke.mjs --body",
+    "smoke:rear": "node scripts/desktop/smoke.mjs --rear",
+    "smoke:operations": "node scripts/desktop/smoke.mjs --operations",
+    "smoke:advanced": "node scripts/desktop/smoke.mjs --advanced",
+    "smoke:media": "node scripts/desktop/smoke.mjs --media",
+    "smoke:movies": "node scripts/desktop/smoke.mjs --movies",
+    "handbook": "node scripts/handbook/build.mjs",
+    "pocket": "node scripts/pocket/capture.mjs && node scripts/pocket/build.mjs",
+    "test:pocket": "node scripts/pocket/check.mjs",
+    "handbook:pdf": "node scripts/render/previews.mjs lake && node scripts/handbook/print.mjs",
+    "test:handbook": "node scripts/handbook/check.mjs",
+    "format": "prettier --write src tests desktop scripts index.html vite.config.ts",
+    "lessons:media": "node scripts/courses/verify-lessons.mjs --write"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/piexifjs": "1.0.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.185.4",
+    "@vitejs/plugin-react": "6.0.5",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "idb": "^8.0.3",
+    "lucide-react": "1.91.0",
+    "marked": "18.4.2",
+    "mediabunny": "1.66.7",
+    "piexifjs": "1.0.6",
+    "playwright": "^1.56.0",
+    "prettier": "3.9.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "0.185.1",
+    "typescript": "^5.9.3",
+    "vite": "8.2.1",
+    "vitest": "4.1.10"
+  },
+  "build": {
+    "appId": "studio.photolab.r8",
+    "electronDist": "node_modules/electron/dist",
+    "electronLanguages": [
+      "en-US",
+      "zh-CN"
+    ],
+    "productName": "R8 Photo Lab",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "dist/**/*",
+      "LICENSE",
+      "package.json"
+    ],
+    "extraFiles": [
+      "LICENSE",
+      "docs/*.md",
+      "docs/media/*.jpg",
+      "README.md"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "R8-Photo-Lab-v${version}-${arch}.${ext}"
+    },
+    "npmRebuild": false
+  }
+}

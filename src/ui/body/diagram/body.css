@@ -1,0 +1,178 @@
+.r8-camera-body {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  user-select: none;
+  color: #dde2eb;
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.r8-body-view {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  line-height: 1;
+}
+
+.r8-body-view > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 28%));
+}
+
+.r8-body-lcd {
+  contain: layout paint;
+  position: absolute;
+  left: 15%;
+  top: 43.75%;
+  width: calc(100% * 165 / 350);
+  height: calc(100% * 110 / 240);
+  container-type: inline-size;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.r8-body-lcd .r8-lcd-q {
+  position: absolute;
+  top: 4.6%;
+  right: 4%;
+  width: 12%;
+  height: 16%;
+  display: grid;
+  place-items: center;
+  border-radius: 12%;
+  color: white;
+  background: #111821be;
+  box-shadow: inset 0 0 0 1px #dfe3e9b8;
+  font:
+    750 8.8cqw/1 'Segoe UI',
+    sans-serif;
+}
+
+.r8-camera-body .r8-body-key {
+  all: unset;
+  position: absolute;
+  box-sizing: border-box;
+  display: block;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    box-shadow 100ms,
+    background 100ms;
+}
+
+.r8-camera-body .r8-body-key[data-drag] {
+  touch-action: none;
+}
+
+.r8-camera-body
+  .r8-body-key:is(
+    [data-body-key='main'],
+    [data-body-key='mode'],
+    [data-body-key='quick'],
+    [data-body-key='power']
+  ) {
+  cursor: grab;
+}
+
+.r8-camera-body .r8-body-key[data-highlight] {
+  background: #ff593e29;
+  box-shadow:
+    0 0 0 2px #ff755b,
+    0 0 0 5px #ff593e29,
+    0 0 14px #ff593e66;
+}
+
+.r8-camera-body .r8-body-key:hover,
+.r8-camera-body:not(:has(.r8-body-key:hover)) .r8-body-key:focus-visible {
+  background: rgb(255 89 62 / 12%);
+  box-shadow:
+    0 0 0 1.5px #ff593e,
+    0 0 10px rgb(255 89 62 / 36%);
+}
+
+.r8-camera-body .r8-body-key:active {
+  background: rgb(255 89 62 / 32%);
+  box-shadow:
+    inset 0 2px 5px #0c0c0ccb,
+    0 0 0 2px #ff593e;
+}
+
+.r8-camera-body .r8-body-key[data-turn] {
+  cursor: grabbing;
+  background: linear-gradient(90deg, #ff593e09, #ff593e1a 55%, #ff815da3);
+}
+
+.r8-camera-body .r8-body-key[data-turn='-1'] {
+  background: linear-gradient(270deg, #ff593e09, #ff593e1a 55%, #ff815da3);
+}
+
+.r8-camera-body .r8-body-key[data-body-key='power'] {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 53% 100%, 34% 76%, 0 65%);
+}
+
+.r8-body-key[data-body-key='power'][data-stage]::after {
+  content: '';
+  position: absolute;
+  width: 25%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 1.5px #ff846d,
+    0 0 8px #ff593e;
+  top: 44%;
+  left: 52%;
+}
+
+.r8-body-key[data-body-key='power'][data-stage='-1']::after {
+  left: 22%;
+  top: 26%;
+}
+
+.r8-body-key[data-body-key='power'][data-stage='1']::after {
+  left: 75%;
+  top: 72%;
+}
+
+.r8-camera-body .r8-body-key[data-stage='half'] {
+  background: #49d89b29;
+  box-shadow:
+    0 0 0 2px #6ce4b4,
+    0 0 11px #48d8a359;
+}
+
+.r8-body-gap {
+  position: relative;
+  height: 8px;
+  pointer-events: none;
+}
+
+.r8-body-tip {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 5px 9px;
+  border-radius: 5px;
+  border: 1px solid #636a74;
+  background: #16191ef5;
+  box-shadow: 0 3px 8px #0006;
+  color: white;
+  font:
+    500 12px/1.4 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+  text-align: center;
+  pointer-events: none;
+  width: max-content;
+  max-width: calc(100% - 16px);
+}

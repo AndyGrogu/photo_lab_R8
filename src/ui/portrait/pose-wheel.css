@@ -1,0 +1,406 @@
+.pose-pickers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0 0 12px;
+}
+.pose-picker {
+  padding: 7px;
+  min-width: 0;
+  text-align: left;
+  justify-content: flex-start;
+  border-radius: 10px;
+  background: var(--layer);
+  border: 1px solid #393e48;
+  gap: 8px;
+}
+.pose-picker:hover:not(:disabled),
+.pose-picker[aria-expanded='true'] {
+  background: #36272a;
+  border-color: #b86356;
+}
+.pose-picker img {
+  flex: none;
+  width: 41px;
+  height: 44px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--bg);
+}
+.pose-picker span {
+  min-width: 0;
+  flex: 1;
+  line-height: 1.4;
+  display: grid;
+  gap: 2px;
+}
+.pose-picker small {
+  font-size: 11px;
+  color: var(--soft);
+}
+.pose-picker strong {
+  font-weight: 600;
+  font-size: 12.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pose-picker svg {
+  color: var(--dim);
+}
+.pose-picker:hover svg,
+.pose-picker[data-pose='expression'] svg {
+  color: var(--hot);
+}
+.pose-picker[data-pose='look'] {
+  margin: 9px var(--pad) 11px;
+  background: #202328;
+  padding: 5px 10px 5px 6px;
+}
+.pose-picker[data-pose='look'] span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pose-picker[data-pose='look'] img {
+  width: 33px;
+  height: 33px;
+  object-position: 50% 25%;
+}
+.pose-picker[data-pose='look'] small {
+  flex: none;
+}
+.pose-picker[data-pose='stance'] img {
+  object-fit: contain;
+}
+.pose-picker[data-pose='hands'] img {
+  object-position: 50% 45%;
+}
+.gaze-timing small {
+  display: block;
+  margin-block: 7px;
+}
+.studio-layout {
+  --pose-wheel-size: min(630px, 49vw, calc(94vh - 88px));
+  --pose-inset: clamp(12px, 1.5vw, 28px);
+}
+/* Keep the full sensor frame visible, even when the sitter is off centre. */
+.studio-layout:has(.pose-wheel[open]) .stage-slot {
+  margin-right: max(0px, calc(var(--pose-wheel-size) + var(--pose-inset) - var(--dock)));
+}
+.studio-layout:has(.pose-wheel[open]) .finder :is(.af-box, .meter-circle) {
+  visibility: hidden;
+}
+.modal.pose-wheel {
+  width: var(--pose-wheel-size);
+  margin: auto var(--pose-inset) auto auto;
+  background: radial-gradient(ellipse at 50% 51%, #2b3039 0%, #181b21 68%, #16191e 100%);
+  border-color: #474a51;
+  border-radius: 23px;
+  isolation: isolate;
+  box-shadow: 0 14px 68px #050509a1;
+}
+.modal.pose-wheel::backdrop {
+  background: linear-gradient(
+    90deg,
+    transparent calc(100% - var(--pose-wheel-size) - var(--pose-inset)),
+    #090b10a3 100%
+  );
+  backdrop-filter: none;
+}
+.pose-wheel .dialog-shell {
+  overflow: hidden;
+}
+.pose-wheel .dialog-head {
+  align-items: center;
+  padding: 12px 22px 4px;
+}
+.pose-wheel .dialog-head h2 {
+  font-size: 17px;
+}
+.pose-wheel .dialog-head h2::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin: 0 9px 3px 0;
+}
+.pose-wheel-body {
+  padding: 0 10px;
+  overscroll-behavior: contain;
+}
+.pose-orbit {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  user-select: none;
+}
+.pose-ring,
+.pose-ring::before,
+.pose-ring::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.pose-ring {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.pose-ring:active {
+  cursor: grabbing;
+}
+.pose-ring::before {
+  content: '';
+  inset: 8cqw;
+  border: 1px solid #62687561;
+  background: radial-gradient(
+    closest-side,
+    transparent 82%,
+    #ffffff06 83%,
+    #ffffff04 99%,
+    transparent
+  );
+  pointer-events: none;
+}
+.pose-ring::after {
+  content: '';
+  inset: 16.7cqw;
+  background: repeating-conic-gradient(#b5bdcc68 0 0.35deg, transparent 0.35deg 3.75deg);
+  mask: radial-gradient(closest-side, transparent 97.3%, black 97.7%);
+  pointer-events: none;
+}
+.pose-ring:focus-visible::before {
+  border-color: #bfc7dc85;
+}
+.pose-choice {
+  --photo: 10.1cqw;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15cqw;
+  height: 14.8cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: none;
+  font-size: clamp(11px, 2.14cqw, 13px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #d6d9e1;
+  cursor: pointer;
+  transition: transform 0.32s cubic-bezier(0.18, 0.74, 0.26, 1);
+}
+.pose-choice img,
+.pose-choice span {
+  pointer-events: none;
+}
+.pose-choice img {
+  width: var(--photo);
+  height: var(--photo);
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid #656d7a;
+  box-shadow: 0 3px 10px #090b103d;
+  background: #13161b;
+  object-fit: cover;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.pose-choice span {
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding: 1px 3px;
+  background: #191c22;
+  border-radius: 5px;
+}
+.pose-ring[data-density='dense'] .pose-choice {
+  --photo: 8.3cqw;
+  width: 12.4cqw;
+  height: 12.4cqw;
+  font-size: clamp(10px, 1.98cqw, 12px);
+}
+.pose-ring[data-density='sparse'] .pose-choice {
+  --photo: 11.4cqw;
+  width: 16cqw;
+}
+.pose-wheel-body[data-wheel='look'] .pose-choice {
+  width: 22cqw;
+  --photo: 11.8cqw;
+}
+.pose-wheel-body[data-wheel='stance'] .pose-choice img,
+.pose-wheel-body[data-wheel='look'] .pose-choice img {
+  object-fit: contain;
+  border-radius: 20%;
+}
+.pose-choice:hover img {
+  border-color: #fff;
+}
+.pose-choice[aria-selected='true'] img {
+  border-color: #18191e;
+  box-shadow:
+    0 0 0 2px var(--hot),
+    0 0 28px #ff624642;
+}
+.pose-choice[aria-selected='true'] span {
+  font-weight: 700;
+  color: #ff9c8a;
+}
+.pose-hub {
+  position: absolute;
+  inset: 19.5%;
+  border-radius: 50%;
+  border: 1px solid #414650;
+  background: linear-gradient(#292d36, #1b1f26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.35cqw;
+  box-shadow: 0 5px 30px #080a102e;
+}
+.pose-hub::before {
+  content: '';
+  position: absolute;
+  top: -2.25cqw;
+  width: 0;
+  height: 0;
+  border-width: 0 5px 8px;
+  border-style: solid;
+  border-color: transparent transparent var(--hot);
+}
+.pose-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.45cqw;
+}
+.pose-preview img {
+  width: 34.5cqw;
+  height: 28cqw;
+  border-radius: 12px;
+  object-fit: contain;
+  background: #16191f;
+  overflow: hidden;
+}
+.pose-wheel-body:is([data-wheel='look'], [data-wheel='hands'], [data-wheel='stance'])
+  .pose-preview
+  img {
+  height: 32.2cqw;
+}
+.pose-wheel-body[data-wheel='hands'] .pose-hub:has(.hand-side) .pose-preview img {
+  height: 27cqw;
+}
+.pose-wheel-body[data-wheel='hands'] .pose-hub:has(.hand-side) {
+  gap: 1cqw;
+}
+.pose-preview .icon-button {
+  width: 6cqw;
+  height: 6cqw;
+  background: #ffffff0d;
+  border-radius: 50%;
+}
+.wheel-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  max-width: 48cqw;
+}
+.wheel-name strong {
+  font-size: clamp(14px, 2.9cqw, 18px);
+  line-height: 1.28;
+  font-weight: 650;
+}
+.wheel-name small {
+  flex: none;
+  font-size: 12px;
+  color: var(--soft);
+}
+.pose-pair {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  font-size: 13px;
+  cursor: pointer;
+  color: #ffd3c9;
+}
+.pose-pair input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin: 0 2px 0 0;
+}
+.pair-limit {
+  color: var(--yellow);
+  max-width: 42cqw;
+  font-size: 12px;
+  text-align: center;
+}
+.hand-side,
+.pose-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hand-side {
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid #424957;
+  background: #13161b;
+  border-radius: 18px;
+}
+.hand-side button {
+  padding: 3px 14px;
+  background: none;
+  color: var(--soft);
+  font-size: 12px;
+  border-radius: 14px;
+}
+.hand-side button[aria-pressed='true'] {
+  color: #ffdbd1;
+  background: #64342f;
+  box-shadow: inset 0 0 0 1px #ac5945;
+}
+.hand-side button:hover,
+.cancel-pose:hover {
+  color: white;
+  background: #373c45;
+}
+.cancel-pose {
+  background: transparent;
+  color: var(--soft);
+}
+.pose-actions button {
+  padding: 0 13px;
+  min-height: clamp(30px, 6.2cqw, 39px);
+  font-size: 13px;
+  border-radius: 20px;
+}
+.pose-wheel-body p.wheel-help {
+  color: var(--soft);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.5;
+  margin: 5px 0 14px;
+}
+@media (max-width: 1170px) {
+  .pose-picker {
+    gap: 5px;
+    padding: 5px;
+  }
+  .pose-picker img {
+    width: 34px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pose-choice {
+    transition: none;
+  }
+}

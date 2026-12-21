@@ -1,0 +1,326 @@
+.wb-popup {
+  --amber: #ec0d12;
+  --wb-bg: rgb(0 0 0 / 56%);
+  font-size: 4.25cqw;
+  font-weight: 500;
+  text-shadow: 0 0.2cqw 0.3cqw #000;
+}
+.r8-q.wb-popup button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 0.15cqw var(--amber);
+  border-color: var(--amber);
+  background: #050505dd;
+}
+.wb-shelf {
+  position: absolute;
+  left: 6.5%;
+  right: 6.5%;
+  top: 5%;
+  min-height: 44%;
+  background: var(--wb-bg);
+  padding: 0 1.6cqw 1.4cqw;
+}
+.wb-prompt {
+  height: 7.3cqw;
+  font-size: 4.9cqw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  letter-spacing: 0.03em;
+  position: relative;
+}
+.wb-shelf .wb-prompt {
+  border-bottom: 0.18cqw solid #bbb;
+}
+.wb-shelf .dial-mark {
+  border-color: white;
+  width: 4.7cqw;
+  height: 2.5cqw;
+  border-width: 0.64cqw 0.64cqw 0;
+}
+.wb-shelf .wb-prompt i {
+  position: absolute;
+  right: 0;
+  transform: rotate(180deg);
+}
+.wb-row {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.52cqw;
+  min-height: 9cqw;
+  margin-top: 2.4cqw;
+}
+.wb-shelf .wb-icon {
+  font-size: 3.2cqw;
+  letter-spacing: -0.06em;
+}
+.wb-popup button {
+  padding: 0;
+  border-width: 0.32cqw;
+  border-radius: 0.68cqw;
+  box-shadow: none;
+}
+.wb-popup .wb-sub {
+  margin-top: 1.3cqw;
+  padding: 0.7cqw 1cqw;
+  gap: 0.7cqw;
+  height: 6.2cqw;
+  font-size: 3.4cqw;
+}
+.wb-sub b,
+.wb-sub span {
+  border-radius: 0.37cqw;
+  padding: 0 0.4cqw;
+  background: white;
+  color: #000;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.wb-sub b {
+  width: 13.5cqw;
+}
+.wb-temperature {
+  margin-top: 1.3cqw;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2.1cqw;
+  font-size: 6.2cqw;
+}
+.wb-temperature i {
+  color: white;
+}
+.wb-temperature button {
+  width: 9.6cqw;
+  height: 6.7cqw;
+}
+.wb-temperature span {
+  text-align: center;
+  min-width: 14.2cqw;
+}
+.wb-popup .wb-back {
+  position: absolute;
+  right: 7%;
+  bottom: 7%;
+  width: 14%;
+  height: 11%;
+}
+.wb-priority .wb-back {
+  top: 2%;
+  right: 1.3%;
+  width: 12%;
+  height: 13%;
+}
+.wb-priority .wb-prompt {
+  position: absolute;
+  bottom: 18.5%;
+  left: 15%;
+  right: 15%;
+  justify-content: flex-start;
+  background: var(--wb-bg);
+  padding: 0 2cqw;
+  height: 14%;
+}
+.wb-pair {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.6cqw;
+  background: var(--wb-bg);
+  height: 16.5%;
+}
+.wb-pair button {
+  width: 21%;
+  height: 90%;
+}
+.wb-pair .wb-icon {
+  font-size: 4.4cqw;
+}
+.wb-symbol {
+  max-width: 88%;
+  max-height: 88%;
+  aspect-ratio: 1;
+}
+.r8-q .wb-sub b {
+  display: grid;
+  place-items: center;
+}
+.r8-q .wb-selection-key {
+  height: 3.8cqw;
+}
+.r8-q .wb-banner {
+  padding: 1cqw 2cqw;
+  gap: 0.9cqw;
+}
+.r8-q .wb-banner button {
+  height: 6cqw;
+  font-size: 3.7cqw;
+  gap: 0.7cqw;
+  letter-spacing: 0;
+  font-family: 'Arial Narrow', 'Microsoft YaHei UI', sans-serif;
+}
+.r8-q .wb-banner b {
+  font-size: 3.32cqw;
+  min-width: 12cqw;
+  text-align: center;
+}
+.r8-q .wb-banner .wb-shift-open {
+  margin-top: 0.4cqw;
+}
+.r8-q .qc-strip[data-options='wb'] .qc-page {
+  flex-basis: 10%;
+  border-color: #aaa8;
+  background: #050508a8;
+}
+.r8-q .qc-strip[data-options='wb'] [data-value='kelvin'] {
+  flex: 2;
+  gap: 1.6cqw;
+  max-width: 29%;
+  font-size: 5.2cqw;
+}
+.r8-q .qc-strip[data-options='wb'] button {
+  max-width: 14%;
+}
+.wb-popup .wb-k,
+.qc-strip .wb-k {
+  background: #fff;
+  color: #111;
+  font-weight: bold;
+  border-radius: 0.4cqw;
+  padding: 0 0.9cqw;
+  font-size: 3.7cqw;
+}
+.wb-source {
+  background: #030303;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  display: grid;
+  place-items: center;
+}
+.wb-source > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.wb-source .wb-badge {
+  display: grid;
+  place-items: center;
+  background: #a8060b;
+  position: absolute;
+  top: 12%;
+  left: 2.5%;
+  height: 6.5cqw;
+  width: 8.7cqw;
+}
+.wb-source .wb-badge svg {
+  height: 86%;
+}
+.wb-source footer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 10.5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9cqw;
+  background: #0008;
+}
+.wb-source footer button {
+  height: 85%;
+  padding: 0 0.6cqw 0 0;
+  gap: 1cqw;
+  min-width: 20.5cqw;
+}
+.wb-source footer b {
+  display: grid;
+  place-items: center;
+  color: black;
+  background: white;
+  padding: 0 0.8cqw;
+  min-width: 13cqw;
+  height: 100%;
+}
+.wb-source .wb-prev,
+.wb-source .wb-next {
+  position: absolute;
+  top: 45%;
+  height: 10%;
+  width: 7%;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.wb-source:hover .wb-prev,
+.wb-source:hover .wb-next,
+.wb-source button:focus-visible {
+  opacity: 1;
+}
+.wb-source .wb-prev {
+  left: 2%;
+}
+.wb-source .wb-next {
+  right: 2%;
+}
+.wb-source .wb-confirm {
+  position: absolute;
+  inset: 0;
+  background: #0007;
+  display: grid;
+  place-items: center;
+}
+.wb-confirm > div {
+  background: #171717;
+  min-width: 68%;
+  padding: 3cqw;
+  text-align: center;
+  border: var(--edge) solid #aaa;
+  border-radius: 1cqw;
+}
+.wb-confirm p {
+  margin: 0 0 4cqw;
+}
+.wb-confirm button {
+  display: inline-flex;
+  margin: 0 1cqw;
+  min-width: 22cqw;
+  padding: 1cqw;
+}
+.r8-q.wb-source .wb-confirm [aria-pressed='true'] {
+  color: black;
+  background: #ffbd57;
+  border-color: #ffa51a;
+}
+.wb-target {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8cqw;
+  aspect-ratio: 1;
+  border: 0.8cqw solid #eee;
+  box-shadow:
+    0 0 0 0.32cqw #141414aa,
+    inset 0 0 0 0.32cqw #141414aa;
+}
+.wb-target .wb-symbol {
+  position: absolute;
+  bottom: -1.6cqw;
+  right: -3cqw;
+  color: white;
+  background: #141414;
+  width: 5.3cqw;
+  height: 4.2cqw;
+}
+.r8-q .wb-banner .wb-sub svg {
+  height: 3.7cqw;
+}
+.movement-hints span.wb-card-tip {
+  display: flex;
+}
+.movement-hints:has(.wb-card-tip) button {
+  color: var(--yellow);
+}

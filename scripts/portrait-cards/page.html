@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#101215" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>人像外拍提词卡 · R8 Photo Lab</title>
+    <style>
+      /* cards-css */
+    </style>
+  </head>
+  <body>
+    <noscript
+      >请在支持本地 JavaScript 的浏览器中打开这个文件。 Open this file in a browser that runs local
+      JavaScript.</noscript
+    >
+    <header>
+      <div class="bar">
+        <b>{{Aperture}}<span>R8 Photo Lab</span></b>
+        <span id="tool" data-pair="人像外拍提词卡|Portrait cue cards"></span>
+        <small id="progress"></small>
+        <button id="help" data-label="使用说明|How to use">{{CircleHelp}}</button>
+        <button id="lang" data-pair="EN|中文"></button>
+      </div>
+    </header>
+
+    <main>
+      <div id="stage">
+        <div class="visual">
+          <button
+            id="show"
+            data-label="只展示照片，轻触照片返回|Show only the picture. Tap the picture to return"
+          >
+            <img id="photo" alt="" draggable="false" />
+            <span>{{Expand}}<span data-pair="只看照片|Photo only"></span></span>
+          </button>
+          <div class="caption">
+            <span id="session"></span>
+            <span id="setting"></span>
+          </div>
+          <nav id="strip" data-label="同一场景的姿势|Poses at this location"></nav>
+        </div>
+
+        <section class="coach">
+          <div class="top">
+            <div class="location">{{MapPin}}<span id="place"></span><span id="person"></span></div>
+          </div>
+          <h1 id="title"></h1>
+          <p id="brief"></p>
+          <nav id="steps" data-label="对话步骤|Conversation">
+            <button data-pair="开场|Hello"></button><button data-pair="站姿|Stance"></button>
+            <button data-pair="双手|Hands"></button><button data-pair="神情|Face"></button>
+            <button data-pair="回看|Review"></button><button data-pair="收工|Wrap"></button>
+          </nav>
+          <div id="prompt">
+            <div class="mode">
+              <span>{{MessageCircle}} <b id="label"></b></span>
+              <button id="pin">{{Bookmark}}<span></span></button>
+              <div class="switch">
+                <button id="read" data-pair="跟着说|Read"></button>
+                <button id="try" data-pair="先试说|Try first"></button>
+              </div>
+            </div>
+            <p id="model-question"></p>
+            <p id="line" aria-live="polite" aria-atomic="true"></p>
+            <div id="responses" class="switch">
+              <button data-pair="具体肯定|Encourage"></button>
+              <button data-pair="温和微调|Fine-tune"></button>
+            </div>
+            <button id="compare">
+              <span data-pair="为什么这样说|Why these words"></span>{{ArrowRight}}
+            </button>
+            <div id="hint"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="dock">
+        <button id="browse">{{Grid2X2}}<span data-pair="选片|Cards"></span></button>
+        <button id="angle">{{Camera}}<span data-pair="机位与光线|Shot tips"></span></button>
+        <button id="prev">{{ChevronLeft}}<span data-pair="上句|Back"></span></button>
+        <button id="go"><span></span>{{ArrowRight}}</button>
+      </div>
+    </footer>
+
+    <dialog id="picture" data-label="单张照片|Photo only">
+      <button data-label="轻触返回|Tap to return"><img alt="" draggable="false" /></button>
+    </dialog>
+    <dialog id="gallery" aria-labelledby="gallery-title" class="sheet">
+      <div class="heading">
+        <h2 id="gallery-title" data-pair="选择外拍提词卡|Choose a portrait"></h2>
+        <button data-label="关闭|Close" data-close>{{X}}</button>
+      </div>
+      <nav id="filters" class="switch"><button></button><button></button><button></button></nav>
+      <div id="cards"></div>
+    </dialog>
+    <dialog id="tips" aria-labelledby="tips-title" class="sheet">
+      <div class="heading">
+        <h2 id="tips-title" data-pair="机位与光线|Position and light"></h2>
+        <button data-label="关闭|Close" data-close>{{X}}</button>
+      </div>
+      <section class="paper">
+        <p id="meta"></p>
+        <p id="idea"></p>
+        <h3>{{Sun}}<span id="light-name"></span></h3>
+        <p id="light"></p>
+        <details id="study" class="light-study">
+          <summary data-pair="比用光 · 反光板|Compare reflector fill"></summary>
+          <p
+            data-pair="保持姿势和机位不变。用 M 固定光圈、快门和 ISO，轻触照片比较暗部。|Keep the pose and camera fixed. In M, lock aperture, shutter speed and ISO. Tap the photo to compare shadows."
+          ></p>
+          <label>
+            <input type="checkbox" />
+            <span data-pair="加反光板|Add reflector"></span>
+            <img data-light="back" alt="侧逆光 / Backlight" />
+            <img data-light="reflector" alt="加反光板 / With reflector" />
+          </label>
+          <p id="reflector"></p>
+        </details>
+        <p id="support" hidden></p>
+        <p id="grip" hidden></p>
+        <h3>{{Camera}}<span data-pair="摄影师怎么站|Where to stand"></span></h3>
+        <p id="framing"></p>
+        <details id="map">
+          <summary data-pair="俯视图 · 站位与朝向|Overhead view"></summary>
+          <figure>
+            <svg viewBox="0 -26 320 245" aria-hidden="true" fill="none" stroke-linecap="round">
+              <g transform="translate(160 44)">
+                <path
+                  d="M-100 66 A120 120 0 0 0 100 66"
+                  stroke="#57606d"
+                  stroke-dasharray="4 5"
+                  stroke-width="1.5"
+                />
+                <path d="M0 25V101" stroke="#9da0aa" stroke-dasharray="2 4" />
+                <path d="M-5 145 0 140 5 145 M0 140V152" stroke="#9da0aa" stroke-width="1.5" />
+                <g id="map-camera" stroke="#ff715f">
+                  <path d="M0 21V104" stroke-width="1.6" />
+                  <path d="M-7 114V103H7V114" fill="#ff715f" />
+                  <rect x="-17" y="114" width="34" height="15" rx="4" fill="#ff715f" />
+                  <rect x="9" y="111" width="9" height="13" rx="3" fill="#ff715f" />
+                  <circle cx="13.5" cy="116" r="2.2" fill="#291913" />
+                </g>
+                <rect
+                  id="map-shoulders"
+                  x="-40"
+                  y="-9"
+                  width="80"
+                  height="19"
+                  rx="9"
+                  fill="#efbb77"
+                />
+                <g id="map-face">
+                  <circle r="17" fill="#303945" stroke="#a8b3c3" stroke-width="2" />
+                  <path d="M-5 16 0 22 5 16" fill="#81dfc2" />
+                  <path d="M0 24V62 M-6 55 0 62 6 55" stroke="#81dfc2" stroke-width="3" />
+                </g>
+              </g>
+              <g fill="#bfc4ce" font-size="13" text-anchor="middle">
+                <text x="160" y="212" data-pair="摄影师起点|Start here"></text>
+                <text x="39" y="144" data-pair="左|Left"></text>
+                <text x="281" y="144" data-pair="右|Right"></text>
+              </g>
+            </svg>
+            <figcaption>
+              <span data-pair="肩线|Shoulders"></span><span data-pair="脸朝向|Face"></span
+              ><span data-pair="机位|Camera"></span>
+            </figcaption>
+            <p id="move"></p>
+          </figure>
+        </details>
+        <h3>{{Aperture}}<span data-pair="按下快门前|Before the shutter"></span></h3>
+        <p id="focus"></p>
+        <p id="why"></p>
+        <button class="return" data-close data-pair="回到提词卡|Back to the cues"></button>
+      </section>
+    </dialog>
+    <dialog id="words" aria-labelledby="words-title" class="sheet">
+      <div class="heading">
+        <h2 id="words-title" data-pair="为什么这样说|Why these words"></h2>
+        <button data-label="关闭|Close" data-close>{{X}}</button>
+      </div>
+      <section class="paper">
+        <h3 data-pair="这句话哪里不够贴切？|What could be clearer?"></h3>
+        <p id="alternative"></p>
+        <h3 data-pair="试试这样邀请|Try this invitation"></h3>
+        <p id="better"></p>
+        <h3 data-pair="她可能这样回应|She might reply"></h3>
+        <p id="model-reply"></p>
+        <p id="explain"></p>
+        <h3 data-pair="临场应变 · 如果她说|If she wants a change"></h3>
+        <p id="request"></p>
+        <h3 data-pair="先停拍，再听她的意愿|Pause first, then ask"></h3>
+        <p id="invitation"></p>
+        <p
+          data-pair="如果她不想继续，这次就拍到这里。|If she prefers to stop, finish the session here."
+        ></p>
+        <button class="return" id="again">
+          {{RotateCcw}}<span data-pair="换成自己的话再说一次|Try again in your own words"></span>
+        </button>
+      </section>
+    </dialog>
+    <dialog id="about" aria-labelledby="about-title" class="sheet">
+      <div class="heading">
+        <h2 id="about-title" data-pair="把相机带上，和她一起试试|On location with your R8"></h2>
+        <button data-label="关闭|Close" data-close>{{X}}</button>
+      </div>
+      <section class="paper">
+        <h3 data-pair="先问，再拍|Ask first"></h3>
+        <p
+          data-pair="先商量想拍的感觉、能接受的动作和照片的用途。征得同意再拍，公开前另行确认。示范图里的人物是虚构的，照着说时换成她喜欢的称呼。|Agree on the mood, comfortable poses and how the pictures will be used. Ask before shooting and again before sharing. The people pictured are fictional. Use the name your model prefers."
+        ></p>
+        <h3 data-pair="一次只说一句|One cue at a time"></h3>
+        <p
+          data-pair="轻触样片就能只给她看照片，再点一下返回。用现场地标指方向。手脚左右以她为准，机位左右以摄影师为准。先自己示范，留时间让她试。她想换动作或休息就停下来。|Tap the example to show just the image, then tap again to return. Point to landmarks. Left and right refer to her body in posing cues and your position in shot tips. Demonstrate first. Give her time to respond and let her pause or change the pose."
+        ></p>
+        <h3 data-pair="先说出口，再对照|Rehearse in your own words"></h3>
+        <p
+          data-pair="切到「先试说」，看图组织一句自己的话，再点「看示范」对照。点「机位与光线」检查构图。拍后可夸一个具体细节，或只提一处小调整。开场和收工每站说一次就好。|Choose Try first. Look at the photo, say one line, then tap Reveal to compare. Check Shot tips for framing. After a shot, name a detail that works or suggest one change. Greet and wrap up once per session."
+        ></p>
+        <h3 data-pair="留下想再练的一句|What to revisit"></h3>
+        <p
+          data-pair="点书签收藏这张卡和当前步骤，从「选片」的「复习」回到这句。回看或收工时点「完成」记为已练。只记录自己的练习，不录音，也不访问相机。|Bookmark the current line and find it in Cards → Saved. Finish a card at Review or Wrap. Progress is self-reported. The page never accesses the microphone or camera."
+        ></p>
+        <p id="storage"></p>
+        <details>
+          <summary data-pair="图像和制作|Images and credits"></summary>
+          <p
+            data-pair="示范图来自 R8 Photo Lab 的三维场景渲染。|Examples are 3D renders from R8 Photo Lab."
+          ></p>
+          <p>
+            Mint · east-asian-woman-head · chinese-woman-in-casual-clothes<br />
+            MPFB 2 / MakeHuman Team · CC0<br />github.com/makehumancommunity/mpfb2
+          </p>
+          <p>Learn Photography · Dhruv Chheda · MIT<br />Lucide · ISC / MIT</p>
+        </details>
+        <button data-close class="return" data-pair="回到提词卡|Back to the cues"></button>
+      </section>
+    </dialog>
+    <template id="thumb">
+      <button class="thumb">
+        <img alt="" /><b></b> <i class="pin">{{Bookmark}}</i><i class="done">{{Check}}</i
+        ><span></span>
+      </button>
+    </template>
+    <script type="application/json" id="data">
+      /* cards-data */
+    </script>
+    <script>
+      /* cards-script */
+    </script>
+  </body>
+</html>

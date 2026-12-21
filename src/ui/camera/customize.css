@@ -1,0 +1,196 @@
+.cf-assign {
+  position: absolute;
+  inset: 0;
+  --amber: #f57800;
+  background: black;
+  color: white;
+  font:
+    500 4.8cqw/1 'Arial Narrow',
+    'Microsoft YaHei UI',
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.cf-heading,
+.cf-status {
+  display: flex;
+  align-items: center;
+  margin: 0 3.5%;
+}
+.cf-heading {
+  height: 15%;
+  border-bottom: 0.42cqw solid #ce6111;
+  padding: 1cqw 3.4cqw 0;
+}
+.cf-status {
+  height: 22%;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin-top: 1%;
+  background: #333;
+  text-shadow: 0.35cqw 0.35cqw #000;
+  font-size: 4.55cqw;
+  text-align: center;
+}
+.cf-status span.long {
+  font-size: 3.55cqw;
+}
+.cf-status:has(:only-child) {
+  height: 11.25%;
+}
+.cf-locator {
+  width: 38%;
+  height: 43%;
+  position: absolute;
+  left: 3.7%;
+  top: 41%;
+}
+.cf-map {
+  position: absolute;
+  inset: 39% 3.45% 3% 49%;
+}
+.cf-media {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  justify-items: center;
+  height: 15.5%;
+  padding-right: 3cqw;
+}
+.cf-media svg {
+  height: 94%;
+  width: auto;
+  fill: white;
+  stroke: black;
+  stroke-width: 1.2;
+}
+.cf-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  height: 84.5%;
+  grid-auto-rows: 24%;
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  column-gap: 1.5cqw;
+  row-gap: 1.33%;
+  padding-right: 1cqw;
+  scrollbar-color: white #222;
+  scrollbar-width: thin;
+}
+.cf-dials .cf-list {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  height: 100%;
+  padding-top: 4cqw;
+  grid-auto-rows: 27%;
+  row-gap: 2%;
+}
+.cf-dials button {
+  width: 22cqw;
+}
+.camera-menu .cf-assign button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65cqw;
+  padding: 0;
+  color: #fff;
+  background: #000;
+  border: 0.42cqw solid #555;
+  border-radius: 0.95cqw;
+  font-size: 3.2cqw;
+  font-weight: 650;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+}
+.cf-assign button svg,
+.cf-heading svg {
+  width: 4.7cqw;
+  height: 4.7cqw;
+  stroke-width: 2.35;
+}
+.cf-assign button b {
+  font-size: 2.65cqw;
+  color: #090909;
+  background: white;
+  border-radius: 0.33cqw;
+  padding: 0.15cqw 0.3cqw;
+  letter-spacing: -0.05em;
+}
+.cf-assign button b:has(svg) {
+  background: none;
+  color: white;
+  padding: 0;
+}
+.cf-list button i {
+  font-style: normal;
+  color: #aaa;
+}
+.cf-list button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.95cqw;
+}
+.cf-list button span svg {
+  width: 3.85cqw;
+  height: 3.85cqw;
+}
+.camera-menu .cf-assign button.factory {
+  color: #00e7ed;
+}
+.camera-menu .cf-assign button:hover {
+  border-color: #c7a986;
+}
+.camera-menu .cf-assign button[aria-pressed='true'] {
+  border-color: var(--amber);
+  box-shadow: inset 0 0 0 0.19cqw var(--amber);
+}
+.cf-picker {
+  position: absolute;
+  inset: 29.5% 4.5% 16%;
+  display: grid;
+  gap: 1.35cqw;
+}
+.cf-picker:has(> :nth-child(3):last-child) {
+  left: 20%;
+  right: 20%;
+  column-gap: 4cqw;
+}
+.camera-menu .cf-picker button {
+  font-size: 3.55cqw;
+  letter-spacing: -0.055em;
+}
+.camera-menu .cf-picker:has(> :nth-child(3):last-child) button {
+  font-size: 5.15cqw;
+}
+.cf-picker button svg {
+  width: 5cqw;
+  height: 5cqw;
+}
+.camera-menu .cf-assign :is(.cf-back, .cf-apply) {
+  position: absolute;
+  bottom: 3%;
+  height: 10%;
+  min-width: 20%;
+  background: #282828;
+  padding: 0 1.15cqw;
+  font-size: 4cqw;
+}
+.cf-assign .cf-back {
+  left: 6%;
+}
+.cf-assign .cf-apply {
+  right: 6%;
+}
+.cf-assign :is(.cf-back, .cf-apply) b {
+  font-size: 3.5cqw;
+  padding: 0.16cqw 0.75cqw;
+}
+:lang(en) .cf-status {
+  font-size: 4.05cqw;
+}
+:lang(en) .cf-status span.long {
+  font-size: 3.35cqw;
+}

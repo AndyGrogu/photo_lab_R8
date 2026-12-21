@@ -1,0 +1,208 @@
+.iso-menu {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  font-variant-numeric: tabular-nums;
+}
+.camera-menu .iso-menu button:not(.menu-notice) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0.34cqw solid #555;
+  border-radius: 0.85cqw;
+  color: white;
+  background: black;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.camera-menu .iso-menu button:not(:disabled):hover {
+  border-color: #adadad;
+}
+.camera-menu .iso-menu button[aria-pressed='true'] {
+  border-color: #ec1925;
+  box-shadow: inset 0 0 0 0.25cqw #ec1925;
+}
+.camera-menu .iso-menu button:disabled {
+  opacity: 0.4;
+}
+.iso-summary,
+.iso-bounds {
+  margin: 1.1% 3.5% 0;
+  background: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.iso-summary {
+  height: 10.5%;
+  font-size: 4.65cqw;
+}
+.iso-bounds {
+  height: 46%;
+  gap: 2%;
+}
+.iso-bounds i {
+  font-size: 5cqw;
+  font-style: normal;
+  align-self: center;
+}
+.iso-endpoint {
+  position: relative;
+  width: 39%;
+  height: 100%;
+  font-size: 4.7cqw;
+  text-align: center;
+}
+.iso-endpoint span {
+  position: absolute;
+  inset: 4% 0 auto;
+}
+.camera-menu .iso-endpoint .iso-number {
+  position: absolute;
+  inset: 38% 0 28%;
+  font-size: 4.5cqw;
+  letter-spacing: -0.03em;
+}
+.camera-menu .iso-endpoint .iso-number.editing {
+  color: black;
+  background: #ffba36;
+  border-color: #ffba36;
+  box-shadow: none;
+}
+.camera-menu .iso-endpoint .iso-bump {
+  position: absolute;
+  inset: 19% 25% auto;
+  height: 18%;
+  background: #191919;
+  border-width: 0.25cqw;
+}
+.camera-menu .iso-endpoint .iso-number + .iso-bump {
+  top: 73%;
+  height: 22%;
+}
+.iso-bump svg {
+  height: 100%;
+  width: auto;
+}
+.iso-confirm,
+.iso-modes {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5%;
+  inset: 66% 16% 20%;
+}
+.iso-modes {
+  inset: 29.4% 21% 57%;
+}
+.camera-menu .iso-menu .iso-modes button[aria-pressed='true'] {
+  color: #19efff;
+}
+.iso-actions {
+  position: absolute;
+  inset: auto 5.8% 3.1%;
+  height: 10%;
+  display: flex;
+  justify-content: space-between;
+}
+.camera-menu .iso-actions button:not(.menu-notice) {
+  gap: 1cqw;
+  padding: 0 0.95cqw;
+  min-width: 21%;
+  background: #292929;
+  font-size: 3.8cqw;
+}
+.iso-actions svg {
+  height: 4.4cqw;
+  width: 4.4cqw;
+}
+.iso-actions b {
+  padding: 0.2cqw 0.6cqw;
+  background: #fff;
+  color: #070707;
+  border-radius: 0.4cqw;
+  font-size: 3.45cqw;
+}
+.iso-choices,
+.iso-thresholds {
+  position: absolute;
+  inset: 29.8% 4.3% 15.4%;
+  display: grid;
+  grid-auto-rows: 15.3%;
+  row-gap: 1.6%;
+  column-gap: 0.73%;
+}
+.iso-thresholds {
+  top: 47%;
+  grid-template-columns: repeat(5, 1fr);
+  grid-auto-rows: 30%;
+  row-gap: 3.3%;
+}
+.camera-menu .iso-choices button:not(.menu-notice) {
+  font-size: 3.65cqw;
+  letter-spacing: -0.045em;
+}
+.camera-menu .iso-choices button.extended:not(.menu-notice) {
+  font-size: 2.65cqw;
+}
+.camera-menu .iso-thresholds button:not(.menu-notice) {
+  font-size: 4cqw;
+}
+.camera-menu .iso-thresholds button[aria-pressed='true']:not(.menu-notice) {
+  background: #0052b7;
+  border-color: #48acff;
+  box-shadow: none;
+}
+.iso-scale {
+  position: absolute;
+  inset: 49% 4% 25%;
+  display: grid;
+  grid-template-columns: 19% 62% 19%;
+  align-items: center;
+  justify-items: center;
+}
+.iso-scale > div {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(transparent 51%, #ccc 51% 53%, transparent 53%);
+}
+.camera-menu .iso-scale button:not(.menu-notice) {
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.55cqw;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  line-height: 1.27;
+  font-size: 3.75cqw;
+  background: none;
+  color: #d9d9d9;
+}
+.iso-scale i {
+  width: 0.55cqw;
+  height: 4cqw;
+  background: currentColor;
+}
+.camera-menu .iso-scale button[aria-pressed='true']:not(.menu-notice) {
+  color: #ffd041;
+}
+.iso-scale button[aria-pressed='true']::after {
+  content: '';
+  width: 3.1cqw;
+  height: 3.1cqw;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.iso-menu .menu-notice {
+  z-index: 2;
+  padding: 3.6cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.iso-menu .menu-notice span {
+  line-height: 1.4;
+}

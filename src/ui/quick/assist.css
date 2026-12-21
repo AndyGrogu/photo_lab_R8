@@ -1,0 +1,203 @@
+.r8-q.r8-assist {
+  font-size: 3.8cqw;
+  letter-spacing: 0;
+  font-weight: 500;
+  text-shadow: 0 0.12cqw 0.25cqw black;
+}
+.r8-assist header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4%;
+  gap: 0.5cqw;
+}
+.r8-assist header strong {
+  font-weight: 600;
+  text-align: center;
+}
+.r8-assist header button {
+  font-size: 3cqw;
+  padding: 0.8cqw 1cqw;
+  flex-shrink: 0;
+}
+.r8-assist header button svg {
+  height: 3.6cqw;
+}
+.r8-assist footer,
+.r8-assist .assist-swatches {
+  position: absolute;
+  inset: 74% 0 0;
+  background: #101010bf;
+  display: flex;
+  align-items: stretch;
+}
+.r8-assist footer button {
+  flex: 1;
+  max-width: 25%;
+  font-size: 3cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.r8-assist footer button svg {
+  width: 6.5cqw;
+  height: 6.5cqw;
+  color: #d5d9e2;
+  fill: #ffffff36;
+  stroke-width: 2;
+}
+.r8-assist footer button[data-effect='assistBrightness'] svg {
+  color: #ffdc53;
+  fill: #ffd525;
+}
+.r8-assist footer button[data-effect='assistBlur'] svg {
+  fill: #6ea048;
+  color: #c6eac3;
+}
+.r8-assist footer button[data-effect='preset'] svg {
+  color: #32d0ff;
+  fill: #018ac2;
+}
+.r8-assist footer button[data-effect='assistAB'] svg {
+  color: #68bcfd;
+  fill: #ffa230;
+}
+.r8-assist footer button[data-effect='assistGM'] svg {
+  color: #27dc85;
+  fill: #a938c9;
+}
+.r8-assist footer button[aria-pressed='true'] {
+  background: #000b;
+  box-shadow: inset 0 -1cqw 0 var(--amber);
+}
+.assist-swatches,
+.assist-scale {
+  position: absolute;
+  inset: 48% 0 26%;
+  background: #0009;
+  padding: 2% 4%;
+}
+.r8-assist .assist-swatches {
+  inset: 54% 0 28%;
+  gap: 1cqw;
+}
+.assist-swatches button {
+  flex: 1;
+  font-size: 2.9cqw;
+  padding: 1%;
+}
+.assist-scale > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-shadow: 0 0 0.5cqw #000;
+}
+.assist-scale span {
+  min-width: 25%;
+}
+.assist-scale span:last-child {
+  text-align: right;
+}
+.assist-scale b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.assist-ticks {
+  height: 64%;
+  position: relative;
+}
+.assist-ticks:before {
+  content: '';
+  position: absolute;
+  inset: 49% 2% auto;
+  height: 1.05cqw;
+  background: white;
+  border-radius: 3cqw;
+  box-shadow: 0 0 0.4cqw black;
+}
+.r8-assist .assist-ticks button,
+.r8-assist .assist-ticks button:hover {
+  height: 100%;
+  flex: 1;
+  border: none;
+  background: none;
+  position: relative;
+  padding: 0;
+  box-shadow: none;
+}
+.r8-assist .assist-ticks button:before {
+  content: '';
+  position: absolute;
+  top: 11%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.92cqw;
+  height: 0.92cqw;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0.3cqw black;
+}
+.r8-assist .assist-ticks button[aria-pressed='true'] {
+  box-shadow: none;
+  border: 0;
+  background: none;
+}
+.assist-ticks button[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 0.45cqw solid #100e0c;
+  transform: translate(-50%, -50%);
+}
+.assist-saved {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  padding: 2cqw 4cqw;
+  transform: translate(-50%, -50%);
+  background: #000a;
+  white-space: nowrap;
+}
+.assist-confirm {
+  position: absolute;
+  inset: 0;
+  background: #080909b5;
+  display: flex;
+  flex-direction: column;
+  gap: 5%;
+  align-items: center;
+  justify-content: center;
+}
+.assist-confirm h3 {
+  font-size: 4.8cqw;
+  font-weight: 500;
+  margin: 0;
+  width: 85%;
+  line-height: 1.25;
+  text-align: center;
+}
+.assist-confirm > div {
+  display: flex;
+  width: 79%;
+  justify-content: center;
+  gap: 1.5cqw;
+}
+.assist-confirm button {
+  min-width: 30%;
+  padding: 1.6cqw 2cqw;
+}
+.assist-confirm b {
+  color: #101010;
+  background: white;
+  padding: 0.25cqw 0.6cqw;
+  border-radius: 0.4cqw;
+}

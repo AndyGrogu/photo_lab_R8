@@ -1,0 +1,167 @@
+.wayfinder {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  padding: 8px 0;
+}
+.wayfinder button {
+  flex: 1;
+  gap: 7px;
+  min-height: 36px;
+  color: var(--soft);
+  background: var(--panel);
+  border-radius: 8px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+}
+.wayfinder button:first-child,
+.wayfinder button[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--hot);
+}
+.wayfinder:has([aria-pressed='true']) button[aria-pressed='false'] {
+  background: var(--panel);
+  color: var(--soft);
+}
+.wayfinder button:hover,
+.path-lesson:hover,
+.topic-list button:hover,
+.path-lesson[aria-current] {
+  border-color: var(--hot);
+}
+.wayfinder svg,
+.path-lesson > svg {
+  flex-shrink: 0;
+}
+.learning-path .wayfinder {
+  padding: 0 0 18px;
+}
+.path-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(115deg, #302225, var(--panel) 68%);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.path-header h1 {
+  margin: 6px 0;
+  font-size: 24px;
+}
+.path-header b {
+  display: block;
+  color: var(--hot);
+  font-size: 13px;
+  margin-top: 12px;
+}
+.path-stage {
+  padding-top: 23px;
+}
+.path-stage h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+.path-stage h2 span {
+  font-size: 13px;
+  color: var(--hot);
+  font-variant-numeric: tabular-nums;
+}
+.path-header p,
+.path-stage p {
+  font-size: 14px;
+  color: var(--soft);
+  margin: 0;
+}
+.path-cards,
+.topic-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.topic-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.path-lesson,
+.topic-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px;
+  text-align: left;
+  white-space: normal;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.topic-list button {
+  padding: 20px;
+}
+.path-lesson img {
+  width: 26%;
+  aspect-ratio: 1.25;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.path-lesson span {
+  flex: 1;
+}
+.path-lesson small {
+  display: block;
+  color: var(--soft);
+  font-size: 12px;
+}
+.path-lesson[aria-current] small,
+.topic-list svg {
+  color: var(--hot);
+}
+.path-lesson .lucide-circle-check {
+  color: #88dab1;
+}
+.path-link,
+.search-examples {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.path-link {
+  width: 100%;
+  padding: 7px;
+  color: var(--hot);
+  font-size: 13px;
+  justify-content: flex-start;
+}
+.search-examples {
+  margin: 15px 0;
+  color: var(--soft);
+  font-size: 13px;
+}
+@media (max-width: 1200px) {
+  .wayfinder button {
+    font-size: 12px;
+    gap: 4px;
+    white-space: normal;
+  }
+  .path-lesson {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .path-lesson img {
+    display: none;
+  }
+}
+@media (max-width: 1050px) {
+  .wayfinder button svg {
+    display: none;
+  }
+}

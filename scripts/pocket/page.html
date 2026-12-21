@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#121417" />
+    <title>R8 Photo Lab · 机身点按练习</title>
+    <style>
+      /* pocket-css */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <b
+          ><svg
+            viewBox="0 0 32 32"
+            width="28"
+            height="28"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            aria-hidden="true"
+          >
+            <circle cx="16" cy="16" r="14" />
+            <path d="M27 8H17L6 25m-4-9 5 8h20M10 3l16 26M21 3l-6 10m-7 6 8 11M15 13h15" />
+          </svg>
+          R8 Photo Lab</b
+        >
+        <span id="brand"></span><span id="all"></span><button id="lang"></button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <strong id="label"></strong>
+        <nav></nav>
+        <select id="menu" aria-label="练习 / Exercise"></select>
+        <p id="aside-note"></p>
+      </aside>
+      <section>
+        <div class="head"><span id="eyebrow"></span><b id="count"></b></div>
+        <div id="progress"></div>
+        <h1 id="question"></h1>
+        <p class="lead" id="lead"></p>
+        <div id="picture">
+          <img id="screen" draggable="false" alt="" />
+          <button id="spot" aria-label="按键 / Control"></button>
+          <i id="miss"></i>
+        </div>
+        <div id="below">
+          <div id="info" role="status" aria-live="polite"></div>
+          <div class="actions">
+            <button id="retry"></button>
+            <button id="back"></button>
+            <button id="hint"></button>
+            <button id="next" hidden></button>
+          </div>
+        </div>
+        <details id="notes">
+          <summary id="summary"></summary>
+          <ol id="practice"></ol>
+        </details>
+        <p id="fineprint"></p>
+        <footer>
+          <a id="official" target="_blank" rel="noreferrer"></a>
+          <details>
+            <summary id="about"></summary>
+            <p lang="zh-CN">
+              仅作独立教学。图中按键、屏幕和示例照片均来自模拟器，部分菜单为教学简化。可对照初代 EOS
+              R8 的实机和佳能 C013 说明书练习。
+            </p>
+            <p lang="en">
+              Independent training aid. All body, menu and scene images are simulator captures. Some
+              menus are simplified. Check the original EOS R8 and its Canon C013 guide.
+            </p>
+            <p>
+              <a
+                href="https://github.com/chhedadhruv/learn-photography"
+                target="_blank"
+                rel="noreferrer"
+                >Learn Photography · Dhruv Chheda</a
+              >
+              · MIT<br />
+              <a href="https://polyhaven.com/a/lago_disola" target="_blank" rel="noreferrer"
+                >Lago d’Isola · Andreas Mischok</a
+              >
+              · Poly Haven · CC0<br />
+              <a href="https://polyhaven.com/a/wood_table" target="_blank" rel="noreferrer"
+                >Wood Table · Dimitrios Savva</a
+              >
+              · Poly Haven · CC0<br />
+              <a href="https://polyhaven.com/a/croissant" target="_blank" rel="noreferrer"
+                >Croissant · Dario Barresi, Greg Zaal</a
+              >
+              · Poly Haven · CC0 ·
+              <a href="https://mint.gg/free-3d-models/croissant" target="_blank" rel="noreferrer"
+                >Mint</a
+              >
+            </p>
+          </details>
+        </footer>
+      </section>
+    </main>
+    <script type="application/json" id="drills">
+      /* pocket-data */
+    </script>
+    <script>
+      /* pocket-js */
+    </script>
+  </body>
+</html>

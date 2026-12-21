@@ -1,0 +1,83 @@
+.modal.manual {
+  width: min(960px, 92vw);
+}
+.manual-search {
+  padding: 0 24px 12px;
+}
+.manual-search .search {
+  width: 100%;
+}
+.manual-notes {
+  height: min(64vh, 650px);
+  padding: 0 24px 22px;
+}
+.reference-sections {
+  user-select: text;
+}
+.reference-sections details {
+  border-top: 1px solid var(--line);
+}
+.reference-sections summary {
+  cursor: pointer;
+  line-height: 1.5;
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.reference-sections summary:hover,
+.reference-sections details[open] summary {
+  color: var(--hot);
+}
+.reference-text {
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.85;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding-bottom: 14px;
+}
+.reference-text a {
+  display: inline;
+  color: var(--hot);
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reference-text p,
+.reference-text li {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0 0 9px;
+}
+.reference-text strong,
+.reference-text th {
+  color: var(--ink);
+}
+.reference-text ol,
+.reference-text ul {
+  padding-left: 23px;
+  list-style: revert;
+}
+.reference-text table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  margin: 8px 0 18px;
+  min-width: 460px;
+}
+.reference-text td,
+.reference-text th {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  vertical-align: top;
+  text-align: left;
+}
+.reference-text th {
+  background: #23272e;
+}
+.reference-text tr:nth-child(even) {
+  background: #ffffff03;
+}
+.reference-text td:first-child {
+  min-width: 88px;
+}

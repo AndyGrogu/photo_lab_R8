@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>风光环拍册 · R8 Photo Lab</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f1f0ea;
+        --muted: #b4b6b8;
+        --line: #34373d;
+        --hot: #ff846a;
+        --paper: #14161b;
+        --button: #23262b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        background: #101216;
+        color: var(--ink);
+        font:
+          15px/1.55 'Segoe UI Variable',
+          'Microsoft YaHei UI',
+          sans-serif;
+      }
+      button {
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: var(--button);
+        color: var(--ink);
+        cursor: pointer;
+        font: inherit;
+        padding: 7px 12px;
+      }
+      button:hover {
+        background: #30343b;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      [tabindex]:focus-visible {
+        outline: 2px solid var(--hot);
+        outline-offset: 3px;
+      }
+      button[aria-pressed='true'] {
+        background: #342625;
+        color: #ffab93;
+        border-color: #924c3e;
+      }
+      header,
+      main,
+      footer {
+        width: min(1440px, 94%);
+        margin: auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 17px 0;
+        border-bottom: 1px solid var(--line);
+        letter-spacing: 0.03em;
+      }
+      header b {
+        font-size: 17px;
+      }
+      header b i {
+        font-style: normal;
+        color: var(--hot);
+      }
+      header span,
+      .mono {
+        font:
+          12px/1.5 Consolas,
+          monospace;
+        letter-spacing: 0.085em;
+        color: var(--muted);
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        column-gap: 28px;
+        margin-top: 18px;
+      }
+      nav {
+        grid-column: 1/-1;
+        display: flex;
+        gap: 8px;
+        overflow: auto;
+        scrollbar-width: thin;
+        padding: 2px 1px 12px;
+      }
+      nav button {
+        font-size: 14px;
+        white-space: nowrap;
+        flex: 1;
+        background: transparent;
+        border-color: var(--line);
+      }
+      .stage {
+        align-self: start;
+        min-width: 0;
+      }
+      .viewer {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        height: clamp(400px, calc(100dvh - 235px), 810px);
+        background: #07090c;
+      }
+      #pano,
+      #still {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        position: relative;
+      }
+      #pano {
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        perspective: var(--d);
+        outline-offset: -4px;
+      }
+      #pano:active {
+        cursor: grabbing;
+      }
+      #cube {
+        width: 1152px;
+        height: 1152px;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        margin: -576px;
+        transform-style: preserve-3d;
+        pointer-events: none;
+      }
+      #cube img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+      }
+      #still {
+        object-fit: contain;
+      }
+      .badges {
+        display: flex;
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+        gap: 8px;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+      .badges span {
+        color: white;
+        background: #12171cbb;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font:
+          13px/1.5 Consolas,
+          monospace;
+      }
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin: 12px 0;
+      }
+      #turn {
+        margin-left: auto;
+      }
+      #zoom {
+        width: 92px;
+        accent-color: var(--hot);
+      }
+      #status {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 25px;
+        line-height: 1.4;
+        font-weight: 620;
+        margin: 6px 0 12px;
+      }
+      .location {
+        color: var(--hot);
+        font-size: 13px;
+      }
+      .side p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #c8c9c9;
+      }
+      .section {
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+        padding-top: 13px;
+      }
+      .section h2 {
+        font-size: 14px;
+        font-weight: 550;
+        margin: 0 0 10px;
+      }
+      #cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      #cards button {
+        text-align: left;
+        line-height: 1.3;
+        font-size: 13px;
+        padding: 4px;
+        background: var(--paper);
+        min-width: 0;
+      }
+      #cards button[aria-pressed='true'] {
+        border-color: var(--hot);
+      }
+      #cards img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.7;
+        object-fit: cover;
+        border-radius: 5px;
+        margin-bottom: 7px;
+      }
+      #cards b,
+      #cards small {
+        padding-left: 5px;
+        display: block;
+        font-weight: 450;
+      }
+      #cards small {
+        font:
+          11px/1.8 Consolas,
+          monospace;
+        color: var(--muted);
+      }
+      #pairs .pair {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 8px 0;
+        font-size: 13px;
+      }
+      .pair span {
+        flex: 1;
+        min-width: 95px;
+      }
+      #pairs button {
+        padding: 5px 8px;
+        min-width: 54px;
+      }
+      footer {
+        padding: 12px 0 24px;
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+        color: #a4a7b0;
+        margin-top: 15px;
+      }
+      @media (max-width: 960px) {
+        main {
+          display: block;
+        }
+        .viewer {
+          height: min(59dvh, 68vw);
+          min-height: 255px;
+        }
+        nav button {
+          flex: 0 0 auto;
+        }
+        #cards {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .side {
+          margin-top: 20px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        .section {
+          margin-top: 12px;
+        }
+      }
+      @media (max-width: 600px) {
+        .tools {
+          font-size: 13px;
+          gap: 5px;
+        }
+        .tools button {
+          padding: 6px 9px;
+        }
+        #status {
+          flex-basis: 100%;
+          order: 3;
+        }
+        #cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        header {
+          padding: 12px 0;
+        }
+        header b {
+          font-size: 15px;
+        }
+        header span {
+          font-size: 10px;
+        }
+        main {
+          margin-top: 10px;
+        }
+        #zoom {
+          width: 72px;
+        }
+        .badges {
+          inset: 10px 10px auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b><i>R8</i> Photo Lab　风光环拍册</b><span>27 / LANDSCAPES</span>
+    </header>
+    <main>
+      <nav aria-label="风光地点"></nav>
+      <div class="stage">
+        <div class="viewer">
+          <div id="pano" tabindex="0" role="region" aria-label="拖动或用方向键环顾，双击复位">
+            <div id="cube"></div>
+          </div>
+          <img id="still" hidden alt="" />
+          <div class="badges"><span id="tag"></span><span id="bearing"></span></div>
+        </div>
+        <div class="tools">
+          <button id="home">复位</button><span id="status" aria-live="polite"></span>
+          <button id="turn">转身 180°</button>
+          <input id="zoom" aria-label="放大视野" type="range" min="0" max="100" value="28" />
+          <button id="back" hidden>返回环顾</button>
+        </div>
+      </div>
+      <div class="side">
+        <div class="location" id="place"></div>
+        <h1 id="title"></h1>
+        <p id="tip"></p>
+        <div class="section">
+          <h2>机位样片</h2>
+          <div id="cards"></div>
+        </div>
+        <div class="section" id="motion">
+          <h2>快慢快门对照</h2>
+          <div id="pairs"></div>
+        </div>
+      </div>
+    </main>
+    <footer>
+      环视图从同一机位的六个方向渲染。0°
+      指课程初始朝向，顺时针计角。样片由模拟器拍摄，地点与尺度按教学需要调整。进入拍摄台，点「360°
+      环顾」可移动机位、对焦和实拍。
+    </footer>
+    <script>
+      const sites = /*SCENES*/ []
+      const el = (id) => document.getElementById(id)
+      const cube = el('cube'),
+        pano = el('pano'),
+        photo = el('still'),
+        zoom = el('zoom')
+      const nav = document.querySelector('nav')
+      const faces = Array.from({ length: 6 }, (_, i) => {
+        const img = new Image()
+        img.alt = ''
+        img.style.transform =
+          (i < 4 ? 'rotateY(' + -90 * i + 'deg)' : 'rotateX(' + (i === 4 ? -90 : 90) + 'deg)') +
+          ' translateZ(-574.96px)'
+        cube.append(img)
+        return img
+      })
+      let site,
+        yaw = 0,
+        pitch = 0,
+        d = 800,
+        drag
+      const bound = (n, min, max) => Math.min(max, Math.max(min, n))
+      function aim() {
+        yaw = ((yaw % 360) + 360) % 360
+        pitch = bound(pitch, -90, 90)
+        cube.style.transform =
+          'translateZ(' + d + 'px) rotateX(' + pitch + 'deg) rotateY(' + yaw + 'deg)'
+        if (!pano.hidden)
+          el('bearing').textContent =
+            (Math.round(yaw) % 360) + '° · ' + (pitch > 0 ? '+' : '') + Math.round(pitch) + '°'
+      }
+      function size() {
+        if (pano.hidden) return
+        d =
+          Math.max(pano.clientWidth, pano.clientHeight * 1.1) * (0.39 + Number(zoom.value) * 0.0105)
+        pano.style.setProperty('--d', d + 'px')
+        aim()
+      }
+      function mode(still) {
+        pano.hidden = zoom.hidden = el('turn').hidden = el('home').hidden = still
+        photo.hidden = el('back').hidden = !still
+        document
+          .querySelectorAll('.side button')
+          .forEach((b) => b.setAttribute('aria-pressed', 'false'))
+      }
+      function orbit() {
+        mode(false)
+        el('status').textContent = '拖动环顾 · 滚轮缩放 · 双击复位'
+        el('tag').textContent = '360°　' + site.name
+        size()
+      }
+      function reset() {
+        yaw = 0
+        pitch = site.pitch
+        zoom.value = site.time === '夜间' ? 24 : 28
+        orbit()
+      }
+      function still(button, url, name, label, tag) {
+        mode(true)
+        button.setAttribute('aria-pressed', 'true')
+        photo.src = url
+        photo.alt = site.name + ' · ' + name
+        el('status').textContent = label
+        el('tag').textContent = name
+        el('bearing').textContent = tag
+      }
+      function select(index) {
+        site = sites[index]
+        Array.from(nav.children).forEach((b, i) =>
+          b.setAttribute('aria-pressed', String(i === index)),
+        )
+        el('place').textContent =
+          String(index + 1)
+            .padStart(2, '0')
+            .slice(-2) +
+          '  /  08　' +
+          site.name +
+          ' · ' +
+          site.time
+        el('title').textContent = site.title
+        el('tip').textContent = site.tip
+        faces.forEach((img, i) => (img.src = site.faces[i]))
+        const cards = el('cards')
+        cards.replaceChildren()
+        for (const s of site.shots) {
+          const button = document.createElement('button')
+          const thumb = new Image()
+          thumb.src = s.url
+          thumb.alt = ''
+          const label = document.createElement('b')
+          label.textContent = s.name
+          const info = document.createElement('small')
+          info.textContent = s.angle + '° · ' + s.mm + ' mm'
+          button.append(thumb, label, info)
+          button.onclick = () => still(button, s.url, s.name, s.label, s.angle + '°')
+          cards.appendChild(button)
+        }
+        el('motion').hidden = !site.pairs.length
+        el('pairs').replaceChildren()
+        for (const p of site.pairs) {
+          const group = document.createElement('div')
+          group.className = 'pair'
+          const title = document.createElement('span')
+          title.textContent = p.name
+          group.appendChild(title)
+          p.labels.forEach((label, i) => {
+            const b = document.createElement('button')
+            b.textContent = label.split(' · ')[2]
+            b.onclick = () => still(b, p.urls[i], p.name, label, b.textContent)
+            group.appendChild(b)
+          })
+          el('pairs').appendChild(group)
+        }
+        reset()
+      }
+      sites.forEach((s, i) => {
+        const b = document.createElement('button')
+        b.textContent = s.name
+        b.onclick = () => select(i)
+        nav.appendChild(b)
+      })
+      zoom.oninput = size
+      el('home').onclick = reset
+      el('back').onclick = orbit
+      el('turn').onclick = () => {
+        yaw += 180
+        aim()
+      }
+      pano.ondblclick = reset
+      pano.onpointerdown = (e) => {
+        if (!e.isPrimary) return
+        pano.setPointerCapture(e.pointerId)
+        drag = { x: e.clientX, y: e.clientY }
+      }
+      pano.onlostpointercapture = () => {
+        drag = null
+      }
+      pano.onpointermove = (e) => {
+        if (!drag || !pano.hasPointerCapture(e.pointerId)) return
+        yaw -= ((e.clientX - drag.x) * 57.3) / d
+        pitch += ((e.clientY - drag.y) * 57.3) / d
+        drag = { x: e.clientX, y: e.clientY }
+        aim()
+      }
+      pano.onwheel = (e) => {
+        if (e.ctrlKey) return
+        e.preventDefault()
+        zoom.value = Number(zoom.value) - Math.sign(e.deltaY) * 5
+        size()
+      }
+      pano.onkeydown = (e) => {
+        if (!e.key.startsWith('Arrow')) return
+        e.preventDefault()
+        yaw += e.key === 'ArrowRight' ? 12 : e.key === 'ArrowLeft' ? -12 : 0
+        pitch += e.key === 'ArrowUp' ? 8 : e.key === 'ArrowDown' ? -8 : 0
+        aim()
+      }
+      window.onkeydown = (e) => {
+        if (e.key === 'Escape') orbit()
+      }
+      window.onresize = size
+      select(0)
+    </script>
+  </body>
+</html>

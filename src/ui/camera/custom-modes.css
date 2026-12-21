@@ -1,0 +1,40 @@
+.register-editor > p {
+  font-size: 4cqw;
+  margin: 2cqw 4cqw;
+}
+.register-editor .firmware-items.choose-slot {
+  top: 32%;
+  height: 65%;
+}
+.register-editor .register-confirm {
+  background: #030303;
+  position: absolute;
+  inset: 16% 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+  font-size: 4.5cqw;
+}
+.register-confirm h3 {
+  font: inherit;
+  margin: 0;
+  text-align: center;
+}
+.register-confirm > div {
+  display: flex;
+  gap: 4cqw;
+}
+.register-confirm button {
+  width: 30cqw;
+  border: 0.45cqw solid transparent;
+  padding: 1cqw;
+}
+.register-confirm button[aria-pressed='true'] {
+  border-color: var(--tab);
+  background: #171718;
+}
+.register-editor .firmware-items button:disabled {
+  color: #888;
+}
