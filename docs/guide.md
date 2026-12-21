@@ -6,8 +6,7 @@
 
 ## Windows x64 运行
 
-[前往 v0.1.0 下载页](https://github.com/AndyGrogu/photo_lab_R8/releases/tag/v0.1.0)。下表中的 `release/` 是本地打包和制作教材时的输出目录。下载便携版后即可在程序中保存三份 HTML 教材。
-
+[前往 v0.1.0 下载页](https://github.com/AndyGrogu/photo_lab_R8/releases/tag/v0.1.0)。下表中的 `release/` 是本地打包和制作教材时的输出目录。下载便携版后即可在程序中保存三份 HTML 教材。也可以[单独下载随身资料包](https://github.com/AndyGrogu/photo_lab_R8/releases/download/v0.1.0/R8-Photo-Lab-v0.1.0-guides.zip)，解压后用浏览器打开 HTML 练习，或用 PDF 阅读器打开中英文分册。
 
 第一次打开，选「我是摄影小白」沿 4 个阶段练 12 课。也可以选「按题材选课」「我的照片出了问题」或「自由拍摄」。在摄影课程中输入「拍人像」「照片模糊」「逆光脸黑」或课号即可查找。引导练习、示范跟拍和独立考核分开记录。
 
@@ -141,8 +140,7 @@ The offline field guide is a single bilingual HTML file with 283 exercises acros
 
 Save mobile button drills in Courses for a standalone bilingual HTML trainer with nine paths and 45 actions. Tap the illustrated body or LCD to advance. Each step earns one point for a first try without help. A single tap represents a dial movement or repeated presses in these phone drills. The desktop simulator uses individual dial steps. The score stays in the browser.
 
-
-The separate PDF books in `release/guides/` each have 297 pages. Find the top, rear and Quick Control maps on pages 3–5 and a four-step checklist on page 6. Troubleshooting occupies pages 223–226, Picture Styles 227–229, portraits 230–277 and landscapes 278–289. The linked glossary begins on page 290.
+The [offline guides](https://github.com/AndyGrogu/photo_lab_R8/releases/download/v0.1.0/R8-Photo-Lab-v0.1.0-guides.zip) include the interactive HTML files and printable Chinese and English editions. The two PDF books in `release/guides/` each have 297 pages. Find the top, rear and Quick Control maps on pages 3–5 and a four-step checklist on page 6. Troubleshooting occupies pages 223–226, Picture Styles 227–229, portraits 230–277 and landscapes 278–289. The linked glossary begins on page 290.
 
 ## 项目目录
 
