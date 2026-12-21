@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+docs/history/
+tmp/
+coverage/
+.cache/
+test-results/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+*.log
+.env*
+*.pem
+.DS_Store
