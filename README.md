@@ -2,11 +2,11 @@
 
 在电脑上练习用 Canon EOS R8 拍照。转动拨轮、选好焦点、按下快门，马上就能看出参数对照片的影响。支持中文和英文，离线就能练，无需相机或账号。
 
-**[下载 Windows x64 便携版](https://github.com/AndyGrogu/photo_lab_R8/releases/download/v0.1.0/R8-Photo-Lab-v0.1.0-x64.exe)**　·　[下载 60 秒演示（1080p）](https://github.com/AndyGrogu/photo_lab_R8/releases/download/v0.1.0/R8-Photo-Lab-v0.1.0-intro-60s.mp4)　·　[全部下载与更新说明](https://github.com/AndyGrogu/photo_lab_R8/releases/tag/v0.1.0)　·　[English](#english)
+**[下载 Windows x64 便携版](https://github.com/AndyGrogu/photo_lab_R8/releases/download/v0.1.0/R8-Photo-Lab-v0.1.0-x64.exe)**　·　[下载 60 秒演示（1080p）](https://github.com/AndyGrogu/photo_lab_R8/releases/download/v0.1.0/R8-Photo-Lab-v0.1.0-demo.mp4)　·　[全部下载与更新说明](https://github.com/AndyGrogu/photo_lab_R8/releases/tag/v0.1.0)　·　[English](#english)
 
 ## 60 秒看懂 R8 Photo Lab
 
-https://github.com/user-attachments/assets/642b1a37-d501-476b-948a-fb270ac0abb4
+https://github.com/user-attachments/assets/e1c979bc-deab-4516-a377-1f07b09d15f7
 
 <details>
 <summary>展开拍摄台全图，查看取景器和机身按键</summary>
