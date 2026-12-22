@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = (".github", "build", "desktop", "docs", "public", "scripts", "src", "tests")
 CONFIG = (
     ".gitignore", ".nvmrc", ".prettierignore", ".prettierrc.json", "AGENTS.md",
-    "index.html", "LICENSE", "package-lock.json", "package.json", "README.md",
+    "index.html", "LICENSE", "package-lock.json", "package.json", "README.md", "README.en.md",
     "tsconfig.json", "vite.config.ts",
 )
 COMPRESSED = {".jpg", ".webp", ".webm", ".png"}
