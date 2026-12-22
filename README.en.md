@@ -59,28 +59,30 @@ The assignment also calls for a close-up at **70mm**. The score tells you which 
 
 For more troubleshooting, open **Fix my shots** and search for “blurry” or “backlit.” If you’ve ever wondered why the camera says **BUSY** after a long exposure, try lesson 267.
 
-### How many pictures can you find in one place?
+### Landscapes · A two-second exposure on Shanghai’s Bund
 
-At Yellowstone, start with the outline of the entire pool. Then move in until bands of color and rising steam fill the frame. At Beijing’s Temple of Heaven, line up a symmetrical shot before looking up for patterns under the eaves.
+**Lesson 278** starts at **1/30 s**. Take a shot, then follow the guide on the right. Set up a tripod and place the clock face about a quarter of the way down the frame, leaving room for the reflections on the river.
 
-| Show the setting | Pick out a pattern |
-| :---: | :---: |
-| ![Lesson 272, a wide view of a hot spring at Yellowstone](public/examples/272.jpg) | ![Lesson 273, bands of color and steam](public/examples/273.jpg) |
-| ![Lesson 274, a centered view of the Temple of Heaven](public/examples/274.jpg) | ![Lesson 275, painted beams beneath the roof](public/examples/275.jpg) |
+[![Lesson 278 opens with the clock tower in the viewfinder and a guide to setting up the shot on the right](docs/media/bund-en.webp)](docs/media/bund-en.webp)
 
-### What do you say to someone in front of the camera?
+The **2-second self-timer** delays the shot. The **2-second exposure** turns the flickering reflections into smooth bands of light. Zoom in on the clock hands. If they’re still sharp, you’ve captured the movement of the water while keeping the camera steady.
 
-Practice directing a portrait in **12 locations**. Try a simple cue like “Lower the book a little and look up at me.” Watch how the model responds and decide when to take the shot. You can also turn the expression wheel to preview expressions and gestures in real time. Apply your choice or press Esc to return to the previous pose.
+### Portraits · Frame a face inside a sculpture
 
-| Watch the eyes and the background | Give the hands something to do |
-| :---: | :---: |
-| ![A waist-up portrait in front of bookshelves](public/examples/253.jpg) | ![A seated portrait with a book](public/examples/254.jpg) |
+Open **lesson 239** and choose **Before & after → 04 Viewpoint**. In the top photo, the red loop sits off to the right. Keep the pose and focal length the same. Take a big step to the left, then move a little at a time until the loop frames her face with a little space above her hair.
 
-Next, try a backlit portrait under the cherry blossoms. Keep both shots at **70mm, f/4, 1/500 s and ISO 100**. Add a reflector for the second one. Look at the shadows around the eyes, then check the brightness of the lake.
+[![Lesson 239 compares two camera positions and explains how to line up the red sculpture behind the model](docs/media/direction239-en.webp)](docs/media/direction239-en.webp)
 
-| Backlight alone | Backlight with a reflector |
-| :---: | :---: |
-| ![A backlit face under cherry blossoms](docs/media/portrait-backlight.webp) | ![Reflected light lifts the shadows around the eyes and cheeks](docs/media/portrait-reflector.webp) |
+Zooming in from the same spot makes the model and the sculpture bigger together. Stepping sideways changes how they line up. The guide also suggests what to say when you show her the shot.
+
+<details>
+<summary>One more portrait exercise · Lesson 217, using a reflector under the cherry blossoms</summary>
+
+Choose **Before & after → 05 Lighting**. Keep the camera position and exposure fixed, then add a reflector. Compare the light around her eyes and cheeks. How much has the lake in the background changed?
+
+![Lesson 217 shows the same portrait with and without a reflector alongside the shooting instructions](docs/media/direction217-en.webp)
+
+</details>
 
 ### More ways to practice
 
