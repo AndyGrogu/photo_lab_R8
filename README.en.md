@@ -2,9 +2,9 @@
 
 # R8 Photo Lab
 
-Learn to use a Canon EOS R8 on your computer. Turn the dials, pick a focus point and take a shot. Zoom in to check the result, then try again from the same spot. You can do it all without owning a camera.
+R8 Photo Lab is a free, open-source photography simulator for Windows. Explore interactive 3D scenes, take photos and shoot video with a virtual **Canon EOS R8**. No camera required. Experiment on your own or follow a lesson, review the feedback and try again from the same spot.
 
-**Free and open source. Works offline. No account required.** Explore 73 interactive 3D scenes across 28 chapters, with 275 photo lessons and 8 video lessons.
+**73 interactive scenes · 283 lessons in 28 chapters · English and Chinese · Works offline without an account**
 
 **[Download for Windows x64](https://github.com/AndyGrogu/photo_lab_R8/releases/download/v0.1.0/R8-Photo-Lab-v0.1.0-x64.exe)** · [Offline guides and field cards](https://github.com/AndyGrogu/photo_lab_R8/releases/download/v0.1.0/R8-Photo-Lab-v0.1.0-guides.zip) · [Release notes](https://github.com/AndyGrogu/photo_lab_R8/releases/tag/v0.1.0)
 
@@ -16,78 +16,44 @@ https://github.com/user-attachments/assets/97b85021-74e1-4a9c-8e9c-a94e098c50f6
 
 ## What can I practice?
 
-### A kingfisher just landed. Which Q icon do you need?
+### Composition and lighting in 3D scenes
 
-In **Studio**, choose **Enlarge camera back** and turn the mode dial to **Av**. See if you can set up animal detection without opening the main menu.
+Explore still life, portraits, action, landscapes and city streets at night. Move around a scene and switch lenses to see how distance, perspective and light shape the image.
+
+In **Free shoot**, you choose what to photograph and how to frame it. **Guided practice** puts the assignment and shooting tips beside the viewfinder. You can pull up an example at any time to see how the shot works.
+
+[![Lesson 278 opens with the clock tower in the viewfinder and a guide to setting up the shot on the right](docs/media/bund-en.webp)](docs/media/bund-en.webp)
+
+*Landscape photography · A night shoot on Shanghai’s Bund with the lesson guide open*
+
+### Camera controls and lenses
+
+Get to know the EOS R8 through its buttons, dials and **Q/SET Quick Control menu**. Practice switching modes, adjusting exposure compensation and choosing an autofocus area. You can also try back-button focus, customize buttons and assign a function to the lens control ring.
+
+Switch between the **RF 28–70mm, 85mm and 100–400mm** lenses to compare framing and background blur at different focal lengths.
 
 [![The EOS R8 Quick Control screen with Subject to detect highlighted and the available options along the bottom](docs/media/rear-en.webp)](docs/media/rear-en.webp)
 
-1. Press **Q/SET** in the middle of the cross keys. Turn the rear Quick Control dial with your thumb to highlight **Subject to detect**, third down on the left.
-2. Use your index finger to turn the Main dial and select **Animals** along the bottom. Half-press the shutter to return to live view.
-3. Prefer the keyboard? Hold **F** to half-press the shutter. Watch where the focus box lands, then press **Space** to take the shot.
-
 <details>
-<summary>Still learning the icons? Try the first question in the Q quiz</summary>
-
-Go to **Camera body → Q icons**. Each of the 11 questions gives you a shooting task. Pick the icon you’d use, then revisit any you missed. The quiz leaves your shooting settings alone.
+<summary>Camera exercises · Quick Control icons and custom buttons</summary>
 
 ![The first Q icons question asks you to find the subject detection setting for a kingfisher](docs/media/icons-en.webp)
-
-</details>
-
-### Can you focus with your thumb and meter with your index finger?
-
-Try back-button focus in **lesson 201**. Go to **MENU → C.Fn3 → Customize buttons**. Select **Shutter button half-press** and choose **Metering start**. Aim at the gold bead on the white queen, press **AF-ON** to focus, then let go. Half-press the shutter. Is the bead still sharp?
 
 | Assign metering to the shutter button | Focus on the bead with AF-ON |
 | :---: | :---: |
 | [![Setting the shutter button half-press to Metering start](docs/media/meter-en.webp)](docs/media/meter-en.webp) | [![Practicing back-button focus on a chessboard in lesson 201](docs/media/chess-en.webp)](docs/media/chess-en.webp) |
 
-Your previous button assignments return when you leave the lesson. Next, put **depth-of-field preview** on the M-Fn button in lesson 204 or use the **RF lens control ring** to adjust ISO in lesson 207.
-
-### Why won’t the shutter fire?
-
-In **lesson 265**, the flower is **46 cm** away. At 200mm, the telephoto zoom can’t focus closer than **88 cm**. With One-Shot AF set to prioritize focus, the camera waits for a focus lock. Switching to release priority lets you take the picture, but the flower is still blurry.
-
-Switch to the **RF 28–70mm**. Both shots below have a sharp center. So why did the first one score 79?
-
-| 50mm · 79/100 | 70mm · 100/100 |
-| :---: | :---: |
-| [![The feedback at 50mm flags the focal length](docs/media/score-en.webp)](docs/media/score-en.webp) | [![At 70mm the close-up meets every lesson objective](docs/media/pass-en.webp)](docs/media/pass-en.webp) |
-
-The assignment also calls for a close-up at **70mm**. The score tells you which goals you met. Which picture you prefer is up to you.
-
-For more troubleshooting, open **Fix my shots** and search for “blurry” or “backlit.” If you’ve ever wondered why the camera says **BUSY** after a long exposure, try lesson 267.
-
-### Landscapes · A two-second exposure on Shanghai’s Bund
-
-**Lesson 278** starts at **1/30 s**. Take a shot, then follow the guide on the right. Set up a tripod and place the clock face about a quarter of the way down the frame, leaving room for the reflections on the river.
-
-[![Lesson 278 opens with the clock tower in the viewfinder and a guide to setting up the shot on the right](docs/media/bund-en.webp)](docs/media/bund-en.webp)
-
-The **2-second self-timer** delays the shot. The **2-second exposure** turns the flickering reflections into smooth bands of light. Zoom in on the clock hands. If they’re still sharp, you’ve captured the movement of the water while keeping the camera steady.
-
-### Portraits · Frame a face inside a sculpture
-
-Open **lesson 239** and choose **Before & after → 04 Viewpoint**. In the top photo, the red loop sits off to the right. Keep the pose and focal length the same. Take a big step to the left, then move a little at a time until the loop frames her face with a little space above her hair.
-
-[![Lesson 239 compares two camera positions and explains how to line up the red sculpture behind the model](docs/media/direction239-en.webp)](docs/media/direction239-en.webp)
-
-Zooming in from the same spot makes the model and the sculpture bigger together. Stepping sideways changes how they line up. The guide also suggests what to say when you show her the shot.
-
-<details>
-<summary>One more portrait exercise · Lesson 217, using a reflector under the cherry blossoms</summary>
-
-Choose **Before & after → 05 Lighting**. Keep the camera position and exposure fixed, then add a reflector. Compare the light around her eyes and cheeks. How much has the lake in the background changed?
-
-![Lesson 217 shows the same portrait with and without a reflector alongside the shooting instructions](docs/media/direction217-en.webp)
-
 </details>
 
-### More ways to practice
+### Exposure, focus and color
+
+- **Exposure and depth of field** — See how aperture, shutter speed and ISO affect brightness, background blur, motion and noise.
+- **Focus and tracking** — Practice with One-Shot AF, Servo AF and eye detection, or focus manually with peaking and magnification.
+- **In-camera color** — Explore white balance and Picture Styles. Three simulated styles come with [matching .pf3 files](public/styles/) you can load onto an EOS R8.
+- **Video** — Eight lessons cover frame rate, shutter speed and slow motion. Play your clips back to check camera stability and motion.
 
 <details>
-<summary>Shutter speed · Freeze water, blur a race car and try panning</summary>
+<summary>Sample photos · Shutter speed and motion</summary>
 
 | 1/1000 s · Individual droplets | 1/2 s · Silky water |
 | :---: | :---: |
@@ -95,14 +61,10 @@ Choose **Before & after → 05 Lighting**. Keep the camera position and exposure
 | **1/1000 s · A sharp car** | **1/30 s · A streak of red** |
 | ![The number on the race car is easy to read](docs/media/race-fast.webp) | ![A moving car blurs against a sharp background](docs/media/race-slow.webp) |
 
-Want a sharp car against a streaked background? In lesson 88, follow the car with the camera and keep moving after you press the shutter.
-
 </details>
 
 <details>
-<summary>In-camera color · One field of tulips, three Picture Styles</summary>
-
-Keep white balance fixed and watch how the tulips, mountains and sky change in lessons 281–283. These are simulated previews. You can also [download the .pf3 files](public/styles/) and register them on an EOS R8 with EOS Utility.
+<summary>Sample photos · Three simulated Picture Styles</summary>
 
 | Portra 400 UC | Velvia | HP5 |
 | :---: | :---: | :---: |
@@ -110,15 +72,38 @@ Keep white balance fixed and watch how the tulips, mountains and sky change in l
 
 </details>
 
-- **Manual focus** — Turn the focus ring and watch focus peaking highlight edges. Magnify the view 5× or 10× to check fine detail. The guides stay out of the saved photo.
-- **Slow motion** — In lesson 148, record a basketball dropping through the hoop at 100p. Stretch one second of action into about four seconds of playback and watch the net snap back.
-- **Solo test** — Study the example, then try the assignment without hints. A score of 80 passes. Solo results are tracked separately from guided practice.
+### Portrait direction and lighting
+
+Practice directing a model in **12 locations**. Preview expressions and gestures in the viewfinder as you turn the wheel. Guided conversations help you describe a pose, respond to questions and decide when to take the shot.
+
+**Before & after** breaks each portrait down into posture, hands, expression, viewpoint and lighting. Comparing one change at a time makes it easier to see when to adjust a pose, move the camera or add fill light.
+
+[![Lesson 239 compares two camera positions and explains how to line up the red sculpture behind the model](docs/media/direction239-en.webp)](docs/media/direction239-en.webp)
+
+*Portrait photography · How a change in camera position reframes the same pose*
+
+<details>
+<summary>Lighting comparison · A backlit portrait with and without a reflector</summary>
+
+![Lesson 217 shows the same portrait with and without a reflector alongside the shooting instructions](docs/media/direction217-en.webp)
+
+</details>
+
+### Feedback and review
+
+After each assignment, see which goals you met and what to work on next. In the album, zoom in to check focus, review camera settings or drag a slider to compare two shots. When you’re ready, take a **Solo test** without hints.
+
+| 50mm · 79/100 | 70mm · 100/100 |
+| :---: | :---: |
+| [![The feedback at 50mm flags the focal length](docs/media/score-en.webp)](docs/media/score-en.webp) | [![At 70mm the close-up meets every lesson objective](docs/media/pass-en.webp)](docs/media/pass-en.webp) |
+
+*Two attempts at the same close-up. The score tracks the lesson objectives. Which photo you prefer is up to you.*
 
 ## Your first session
 
 Run `R8-Photo-Lab-v0.1.0-x64.exe` on a 64-bit Windows PC with WebGL 2 support. The portable app is unsigned and unpacks on first launch. Your photos and progress stay on your computer.
 
-Select **New to photography** for 12 starter lessons, or choose **Browse subjects** to jump to a topic. In **Free shoot**, try photographing the same cup of coffee at f/2.8 and f/11. Compare the two shots in the album. How much detail can you see in the croissant behind the cup?
+Start with the 12 lessons in **New to photography**, or choose **Browse subjects** to jump to a topic. To troubleshoot a shot, open **Fix my shots** and search for terms like “blurry” or “backlit.”
 
 **[Download for Windows](https://github.com/AndyGrogu/photo_lab_R8/releases/download/v0.1.0/R8-Photo-Lab-v0.1.0-x64.exe)** · [Course guide](docs/courses.en.md) · [Camera and lenses](docs/camera.en.md) · [Quick start](docs/guide.md#english-quick-start)
 
